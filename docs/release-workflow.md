@@ -70,9 +70,9 @@ Pushing the tag starts `.github/workflows/release.yaml`. GitHub runs the workflo
 file from the **tagged commit**, so the release PR with the `## [X.Y.Z]` section
 must be **merged before** you tag.
 
-1. `build-libs` builds `libtb_client` with Zig on four platforms: `ubuntu-latest`
-   (linux x86_64), `ubuntu-24.04-arm` (linux arm64), `macos-15-intel` (macOS x86_64)
-   and `macos-15` (macOS arm64). Each asset gets a `.sha256` file.
+1. `build-libs` builds `libtb_client` with Zig on two platforms: `ubuntu-latest`
+   (linux x86_64) and `ubuntu-24.04-arm` (linux arm64). Each asset gets a `.sha256`
+   file. There is no macOS build; macOS users run `bin/build-tb-client.sh` locally.
 2. `release` downloads the artifacts, writes `SHA256SUMS.txt` and creates the GitHub
    Release with the notes from the matching `CHANGELOG.md` section. It fails when the
    section is missing or empty. Tags with a `-` (for example `v1.0.0-rc.1`) become

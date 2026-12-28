@@ -48,7 +48,7 @@ final class ReleaseWorkflowTest extends TestCase
         $this->assertStringContainsString('needs: [notes, build-libs]', $releaseBlock, 'release job must depend on [notes, build-libs] so it runs after the notes and libs are built');
     }
 
-    public function testBuildLibsMatrixCoversFourTargetPlatforms(): void
+    public function testBuildLibsMatrixCoversLinuxTargetPlatforms(): void
     {
         $content = $this->getContent();
         $matrixEntries = $this->extractMatrixEntries($content);
@@ -61,14 +61,6 @@ final class ReleaseWorkflowTest extends TestCase
             'linux-arm64' => [
                 'asset-name' => 'libtb_client-aarch64-linux-gnu.so',
                 'release-dir' => 'aarch64-linux-gnu',
-            ],
-            'macos-amd64' => [
-                'asset-name' => 'libtb_client-x86_64-macos.dylib',
-                'release-dir' => 'x86_64-macos',
-            ],
-            'macos-arm64' => [
-                'asset-name' => 'libtb_client-aarch64-macos.dylib',
-                'release-dir' => 'aarch64-macos',
             ],
         ];
 
@@ -89,7 +81,7 @@ final class ReleaseWorkflowTest extends TestCase
         $this->assertEqualsCanonicalizing(
             array_keys($expectedPlatforms),
             array_keys($actual),
-            'build matrix must cover all four supported target platforms',
+            'build matrix must cover exactly the two Linux target platforms',
         );
 
         foreach ($expectedPlatforms as $platform => $expected) {
@@ -116,8 +108,6 @@ final class ReleaseWorkflowTest extends TestCase
             $ext = $entry['ext'] ?? '';
             if (str_starts_with($platform, 'linux-')) {
                 $this->assertSame('so', $ext, "linux platform {$platform} must use .so extension");
-            } elseif (str_starts_with($platform, 'macos-')) {
-                $this->assertSame('dylib', $ext, "macos platform {$platform} must use .dylib extension");
             } else {
                 $this->fail("unknown platform family: {$platform}");
             }
@@ -219,8 +209,6 @@ final class ReleaseWorkflowTest extends TestCase
         $expectedAssets = [
             'artifacts/libtb_client-x86_64-linux-gnu.so',
             'artifacts/libtb_client-aarch64-linux-gnu.so',
-            'artifacts/libtb_client-x86_64-macos.dylib',
-            'artifacts/libtb_client-aarch64-macos.dylib',
         ];
 
         foreach ($expectedAssets as $asset) {
@@ -230,6 +218,11 @@ final class ReleaseWorkflowTest extends TestCase
                 "release job must list {$asset} as a release asset",
             );
         }
+    }
+
+    public function testUsesNoMacosRunnerOrAsset(): void
+    {
+        $this->assertStringNotContainsStringIgnoringCase('macos', $this->getContent(), 'release workflow must not use macOS runners or publish macOS assets');
     }
 
     public function testNoTrailingWhitespace(): void

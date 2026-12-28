@@ -352,11 +352,11 @@ Implementation using PHP FFI → `tb_client.so`.
   - Or `\parallel\Sync` – if available
   - Alternatively: busy-wait on a shared memory variable
 
-**Pre-built library:**
+**Library paths:**
 - `resources/lib/x86_64-linux-gnu/libtb_client.so`
 - `resources/lib/aarch64-linux-gnu/libtb_client.so`
-- `resources/lib/x86_64-macos/libtb_client.dylib`
-- `resources/lib/aarch64-macos/libtb_client.dylib`
+- `resources/lib/x86_64-macos/libtb_client.dylib` (local build only, no release asset)
+- `resources/lib/aarch64-macos/libtb_client.dylib` (local build only, no release asset)
 
 ### BackendFactory
 
@@ -458,7 +458,7 @@ ElephasExceptionInterface (marker)
 
 ## 10. Pre-built native library
 
-**Process:** In CI we build `tb_client.so` for all platforms and attach it as release assets.
+**Process:** In CI we build `libtb_client.so` for Linux (x86_64, arm64) and attach it as release assets. On macOS, build it locally with `bin/build-tb-client.sh`.
 
 ```yaml
 # docker/Dockerfile.build
@@ -466,7 +466,7 @@ FROM tigerbeetle-build AS builder
 # Builds tb_client.so for a given platform
 ```
 
-**Assets layout:**
+**Library layout** (the macOS directories come only from a local build):
 ```
 resources/
 └── lib/
@@ -633,7 +633,7 @@ jobs:
 ```yaml
 jobs:
   release:
-    - Build native libraries for all platforms
+    - Build native libraries for Linux (x86_64, arm64)
     - Create GitHub Release with assets
     - Publish to Packagist (optional)
 ```

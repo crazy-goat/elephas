@@ -48,22 +48,12 @@ curl -L https://github.com/crazy-goat/elephas/releases/latest/download/libtb_cli
 # curl -L https://github.com/crazy-goat/elephas/releases/latest/download/libtb_client-aarch64-linux-gnu.so.sha256 \
 #   -o resources/lib/aarch64-linux-gnu/libtb_client.so.sha256
 # (cd resources/lib/aarch64-linux-gnu && sha256sum -c libtb_client.so.sha256)
+```
 
-# macOS x86_64 (Intel)
-# mkdir -p resources/lib/x86_64-macos
-# curl -L https://github.com/crazy-goat/elephas/releases/latest/download/libtb_client-x86_64-macos.dylib \
-#   -o resources/lib/x86_64-macos/libtb_client.dylib
-# curl -L https://github.com/crazy-goat/elephas/releases/latest/download/libtb_client-x86_64-macos.dylib.sha256 \
-#   -o resources/lib/x86_64-macos/libtb_client.dylib.sha256
-# (cd resources/lib/x86_64-macos && sha256sum -c libtb_client.dylib.sha256)
+Releases after v0.7.0 have no pre-built library for macOS. On macOS, build it locally:
 
-# macOS ARM64 (Apple Silicon)
-# mkdir -p resources/lib/aarch64-macos
-# curl -L https://github.com/crazy-goat/elephas/releases/latest/download/libtb_client-aarch64-macos.dylib \
-#   -o resources/lib/aarch64-macos/libtb_client.dylib
-# curl -L https://github.com/crazy-goat/elephas/releases/latest/download/libtb_client-aarch64-macos.dylib.sha256 \
-#   -o resources/lib/aarch64-macos/libtb_client.dylib.sha256
-# (cd resources/lib/aarch64-macos && sha256sum -c libtb_client.dylib.sha256)
+```bash
+bash vendor/crazy-goat/elephas/bin/build-tb-client.sh
 ```
 
 > **Important:** After downloading, verify the SHA-256 checksum as shown above
