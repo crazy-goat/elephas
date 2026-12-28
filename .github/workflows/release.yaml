@@ -73,16 +73,6 @@ jobs:
             release-dir: aarch64-linux-gnu
             ext: so
             asset-name: libtb_client-aarch64-linux-gnu.so
-          - os: macos-15-intel
-            platform: macos-amd64
-            release-dir: x86_64-macos
-            ext: dylib
-            asset-name: libtb_client-x86_64-macos.dylib
-          - os: macos-15
-            platform: macos-arm64
-            release-dir: aarch64-macos
-            ext: dylib
-            asset-name: libtb_client-aarch64-macos.dylib
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -142,9 +132,7 @@ jobs:
           set -euo pipefail
           cd artifacts
           sha256sum libtb_client-x86_64-linux-gnu.so \
-                     libtb_client-aarch64-linux-gnu.so \
-                     libtb_client-x86_64-macos.dylib \
-                     libtb_client-aarch64-macos.dylib > SHA256SUMS.txt
+                     libtb_client-aarch64-linux-gnu.so > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - name: Create GitHub Release
@@ -155,10 +143,6 @@ jobs:
             artifacts/libtb_client-x86_64-linux-gnu.so.sha256
             artifacts/libtb_client-aarch64-linux-gnu.so
             artifacts/libtb_client-aarch64-linux-gnu.so.sha256
-            artifacts/libtb_client-x86_64-macos.dylib
-            artifacts/libtb_client-x86_64-macos.dylib.sha256
-            artifacts/libtb_client-aarch64-macos.dylib
-            artifacts/libtb_client-aarch64-macos.dylib.sha256
             artifacts/SHA256SUMS.txt
           body_path: release-notes.md
           prerelease: ${{ contains(github.ref_name, '-') }}

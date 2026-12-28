@@ -458,7 +458,7 @@ ElephasExceptionInterface (marker)
 
 ## 10. Pre-built native library
 
-**Process:** In CI we build `tb_client.so` for all platforms and attach it as release assets.
+**Process:** In CI we build `libtb_client.so` for Linux (x86_64, arm64) and attach it as release assets. On macOS, build it locally with `bin/build-tb-client.sh`.
 
 ```yaml
 # docker/Dockerfile.build
@@ -633,7 +633,7 @@ jobs:
 ```yaml
 jobs:
   release:
-    - Build native libraries for all platforms
+    - Build native libraries for Linux (x86_64, arm64)
     - Create GitHub Release with assets
     - Publish to Packagist (optional)
 ```
