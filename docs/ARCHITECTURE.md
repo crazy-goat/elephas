@@ -352,11 +352,11 @@ Implementation using PHP FFI → `tb_client.so`.
   - Or `\parallel\Sync` – if available
   - Alternatively: busy-wait on a shared memory variable
 
-**Pre-built library:**
+**Library paths:**
 - `resources/lib/x86_64-linux-gnu/libtb_client.so`
 - `resources/lib/aarch64-linux-gnu/libtb_client.so`
-- `resources/lib/x86_64-macos/libtb_client.dylib`
-- `resources/lib/aarch64-macos/libtb_client.dylib`
+- `resources/lib/x86_64-macos/libtb_client.dylib` (local build only, no release asset)
+- `resources/lib/aarch64-macos/libtb_client.dylib` (local build only, no release asset)
 
 ### BackendFactory
 
@@ -466,7 +466,7 @@ FROM tigerbeetle-build AS builder
 # Builds tb_client.so for a given platform
 ```
 
-**Assets layout:**
+**Library layout** (the macOS directories come only from a local build):
 ```
 resources/
 └── lib/
