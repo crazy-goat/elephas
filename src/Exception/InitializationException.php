@@ -38,7 +38,7 @@ final class InitializationException extends \RuntimeException implements Elephas
         return new self(
             \sprintf(
                 'TigerBeetle client initialization failed: %s',
-                $messages[$status->value] ?? \sprintf('Unknown status %d', $status->value),
+                $messages[$status->value],
             ),
         );
     }

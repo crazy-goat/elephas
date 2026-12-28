@@ -145,7 +145,7 @@ class CreateTransferResultBatchTest extends TestCase
         $batch->rewind();
 
         $this->expectException(UnknownStatusException::class);
-        $this->expectExceptionMessage('Unknown CrazyGoat\Elephas\CreateTransferStatus value 999');
+        $this->expectExceptionMessage('Unknown ' . \CrazyGoat\Elephas\CreateTransferStatus::class . ' value 999');
         $this->expectExceptionMessage('Known values:');
         $batch->getResult();
     }
@@ -217,7 +217,7 @@ class CreateTransferResultBatchTest extends TestCase
         $batch->rewind();
 
         $this->expectException(UnknownStatusException::class);
-        $this->expectExceptionMessage('Unknown CrazyGoat\Elephas\CreateTransferStatus value 0');
+        $this->expectExceptionMessage('Unknown ' . \CrazyGoat\Elephas\CreateTransferStatus::class . ' value 0');
         $batch->getResult();
     }
 
@@ -230,7 +230,7 @@ class CreateTransferResultBatchTest extends TestCase
         $batch->rewind();
 
         $this->expectException(UnknownStatusException::class);
-        $this->expectExceptionMessage('Unknown CrazyGoat\Elephas\CreateTransferStatus value');
+        $this->expectExceptionMessage('Unknown ' . \CrazyGoat\Elephas\CreateTransferStatus::class . ' value');
         $batch->getResult();
     }
 
